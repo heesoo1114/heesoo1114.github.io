@@ -9,7 +9,7 @@
     <title>가계부</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -19,21 +19,23 @@
         }
 
         :root {
-            --ios-blue: #007AFF;
-            --ios-red: #FF3B30;
-            --ios-green: #34C759;
-            --ios-gray: #8E8E93;
-            --ios-bg: #F2F2F7;
-            --ios-card-bg: #FFFFFF;
-            --ios-separator: rgba(60, 60, 67, 0.12);
+            --toss-blue: #3182F6;
+            --toss-red: #F04452;
+            --toss-black: #191F28;
+            --toss-gray-900: #4E5968;
+            --toss-gray-700: #6B7684;
+            --toss-gray-500: #9EA4AA;
+            --toss-gray-300: #D1D6DB;
+            --toss-gray-100: #F2F4F6;
+            --toss-bg: #F9FAFB;
             --safe-area-inset-top: env(safe-area-inset-top);
             --safe-area-inset-bottom: env(safe-area-inset-bottom);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-            background: var(--ios-bg);
-            color: #000;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: var(--toss-bg);
+            color: var(--toss-black);
             overflow-x: hidden;
             padding-top: var(--safe-area-inset-top);
             padding-bottom: var(--safe-area-inset-bottom);
@@ -47,141 +49,319 @@
             padding-bottom: 80px;
         }
 
-        /* 헤더 */
-        .header {
-            background: var(--ios-card-bg);
-            padding: 12px 16px 16px;
+        /* 탭 네비게이션 */
+        .tab-nav {
+            background: white;
+            display: flex;
+            padding: 0 20px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 0.5px solid var(--ios-separator);
+            border-bottom: 1px solid var(--toss-gray-100);
         }
 
-        .header-title {
-            font-size: 34px;
+        .tab-btn {
+            flex: 1;
+            padding: 16px 0;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--toss-gray-500);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--toss-black);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--toss-blue);
+        }
+
+        /* 캘린더 뷰 */
+        .calendar-view {
+            display: none;
+        }
+
+        .calendar-view.active {
+            display: block;
+        }
+
+        .calendar-header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-title {
+            font-size: 24px;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 12px;
         }
 
-        .date-selector {
+        .calendar-nav-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .calendar-nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--toss-gray-300);
+            background: white;
+            color: var(--toss-gray-900);
+            font-size: 18px;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 8px 12px;
-            background: var(--ios-bg);
-            border-radius: 10px;
+            justify-content: center;
+            transition: all 0.2s;
         }
 
-        .date-nav {
-            background: none;
-            border: none;
-            color: var(--ios-blue);
-            font-size: 20px;
-            cursor: pointer;
-            padding: 4px 8px;
-            transition: opacity 0.2s;
+        .calendar-nav-btn:active {
+            background: var(--toss-gray-100);
         }
 
-        .date-nav:active {
-            opacity: 0.5;
+        .month-summary {
+            background: white;
+            padding: 20px;
+            margin-bottom: 8px;
         }
 
-        .current-date {
-            flex: 1;
-            text-align: center;
-            font-size: 17px;
-            font-weight: 600;
-            color: #000;
-        }
-
-        .today-btn {
-            background: var(--ios-blue);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .today-btn:active {
-            opacity: 0.7;
-        }
-
-        /* 통계 섹션 */
-        .stats-section {
-            margin: 16px;
-            background: var(--ios-card-bg);
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-        }
-
-        .stat-row {
+        .summary-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 0;
         }
 
-        .stat-row:not(:last-child) {
-            border-bottom: 0.5px solid var(--ios-separator);
+        .summary-label {
+            font-size: 15px;
+            color: var(--toss-gray-700);
+            font-weight: 500;
         }
 
-        .stat-label {
-            font-size: 17px;
-            color: #000;
-        }
-
-        .stat-value {
-            font-size: 17px;
-            font-weight: 600;
+        .summary-value {
+            font-size: 18px;
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
         }
 
-        .stat-value.income {
-            color: var(--ios-blue);
+        .summary-value.income {
+            color: var(--toss-blue);
         }
 
-        .stat-value.expense {
-            color: var(--ios-red);
+        .summary-value.expense {
+            color: var(--toss-red);
         }
 
-        .stat-value.total {
-            color: var(--ios-green);
+        .summary-value.total {
+            color: var(--toss-black);
         }
 
-        /* 내역 리스트 */
-        .transactions-section {
-            margin: 0 16px 16px;
+        .calendar-grid {
+            background: white;
+            padding: 0 12px 20px;
         }
 
-        .section-header {
-            padding: 16px 4px 8px;
-            font-size: 13px;
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 8px;
+        }
+
+        .weekday {
+            text-align: center;
+            padding: 8px 0;
+            font-size: 12px;
             font-weight: 600;
-            color: var(--ios-gray);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--toss-gray-500);
         }
 
+        .weekday.sun {
+            color: var(--toss-red);
+        }
+
+        .weekday.sat {
+            color: var(--toss-blue);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            padding: 6px 4px;
+        }
+
+        .calendar-day:active {
+            background: var(--toss-gray-100);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .calendar-day.today {
+            background: var(--toss-blue);
+            color: white;
+        }
+
+        .calendar-day.selected {
+            background: var(--toss-gray-100);
+        }
+
+        .day-number {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .day-amount {
+            font-size: 10px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .day-amount.positive {
+            color: var(--toss-blue);
+        }
+
+        .day-amount.negative {
+            color: var(--toss-red);
+        }
+
+        .calendar-day.today .day-number,
+        .calendar-day.today .day-amount {
+            color: white;
+        }
+
+        /* 내역 뷰 */
+        .list-view {
+            display: none;
+        }
+
+        .list-view.active {
+            display: block;
+        }
+
+        .list-header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--toss-gray-100);
+        }
+
+        .list-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .date-quick-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .quick-nav-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--toss-gray-300);
+            background: white;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--toss-gray-700);
+            cursor: pointer;
+        }
+
+        .quick-nav-btn.active {
+            background: var(--toss-blue);
+            color: white;
+            border-color: var(--toss-blue);
+        }
+
+        .day-summary {
+            background: white;
+            padding: 20px;
+            margin-bottom: 8px;
+        }
+
+        .day-summary-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .day-stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .day-stat {
+            flex: 1;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--toss-gray-100);
+        }
+
+        .day-stat-label {
+            font-size: 13px;
+            color: var(--toss-gray-700);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .day-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .day-stat.income .day-stat-value {
+            color: var(--toss-blue);
+        }
+
+        .day-stat.expense .day-stat-value {
+            color: var(--toss-red);
+        }
+
+        /* 트랜잭션 리스트 */
         .transaction-list {
-            background: var(--ios-card-bg);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            background: white;
+            padding: 0 20px;
         }
 
         .transaction-item {
             display: flex;
             align-items: center;
-            padding: 12px 16px;
-            border-bottom: 0.5px solid var(--ios-separator);
-            transition: background 0.2s;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--toss-gray-100);
             cursor: pointer;
+            transition: background 0.2s;
         }
 
         .transaction-item:last-child {
@@ -189,26 +369,21 @@
         }
 
         .transaction-item:active {
-            background: rgba(0, 0, 0, 0.05);
+            background: var(--toss-gray-100);
+            margin: 0 -20px;
+            padding: 16px 20px;
         }
 
-        .transaction-icon {
-            width: 36px;
-            height: 36px;
+        .transaction-category {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
+            background: var(--toss-gray-100);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 20px;
             margin-right: 12px;
-            font-size: 18px;
-        }
-
-        .transaction-icon.income {
-            background: rgba(52, 199, 89, 0.15);
-        }
-
-        .transaction-icon.expense {
-            background: rgba(255, 59, 48, 0.15);
         }
 
         .transaction-info {
@@ -216,85 +391,74 @@
             min-width: 0;
         }
 
-        .transaction-category {
-            font-size: 17px;
-            font-weight: 500;
-            margin-bottom: 2px;
+        .transaction-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
         .transaction-memo {
-            font-size: 15px;
-            color: var(--ios-gray);
+            font-size: 14px;
+            color: var(--toss-gray-700);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .transaction-amount {
-            font-size: 17px;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
         }
 
         .transaction-amount.income {
-            color: var(--ios-blue);
+            color: var(--toss-blue);
         }
 
         .transaction-amount.expense {
-            color: var(--ios-red);
+            color: var(--toss-red);
         }
 
         .empty-state {
             text-align: center;
-            padding: 60px 20px;
-            color: var(--ios-gray);
+            padding: 80px 20px;
         }
 
-        .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: 12px;
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
         }
 
-        .empty-state-text {
-            font-size: 17px;
+        .empty-text {
+            font-size: 16px;
+            color: var(--toss-gray-500);
+            font-weight: 500;
         }
 
-        /* 하단 입력 바 */
-        .input-bar {
+        /* 플로팅 버튼 */
+        .floating-btn {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--ios-card-bg);
-            border-top: 0.5px solid var(--ios-separator);
-            padding: 8px 16px calc(8px + var(--safe-area-inset-bottom));
-            z-index: 200;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .input-container {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .add-btn {
-            width: 36px;
-            height: 36px;
+            bottom: calc(20px + var(--safe-area-inset-bottom));
+            right: 20px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            background: var(--ios-blue);
+            background: var(--toss-blue);
             color: white;
             border: none;
-            font-size: 24px;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(49, 130, 246, 0.4);
             cursor: pointer;
-            transition: opacity 0.2s;
+            z-index: 200;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: transform 0.2s;
         }
 
-        .add-btn:active {
-            opacity: 0.7;
+        .floating-btn:active {
+            transform: scale(0.9);
         }
 
         /* 모달 */
@@ -305,9 +469,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 300;
-            animation: fadeIn 0.3s;
+            animation: fadeIn 0.2s;
         }
 
         .modal-overlay.active {
@@ -327,11 +491,13 @@
         }
 
         .modal {
-            background: var(--ios-card-bg);
-            border-radius: 14px 14px 0 0;
+            background: white;
+            border-radius: 24px 24px 0 0;
             width: 100%;
             max-width: 600px;
-            padding: 20px 16px calc(20px + var(--safe-area-inset-bottom));
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 20px calc(24px + var(--safe-area-inset-bottom));
             animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -339,183 +505,299 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .modal-title {
-            font-size: 20px;
-            font-weight: 600;
+            font-size: 22px;
+            font-weight: 700;
         }
 
         .modal-close {
             background: none;
             border: none;
-            color: var(--ios-blue);
-            font-size: 17px;
+            color: var(--toss-gray-700);
+            font-size: 28px;
             cursor: pointer;
-            padding: 4px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--ios-gray);
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--ios-separator);
-            border-radius: 10px;
-            font-size: 17px;
-            background: var(--ios-bg);
-            color: #000;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--ios-blue);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .type-selector {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 24px;
+            background: var(--toss-gray-100);
+            padding: 4px;
+            border-radius: 12px;
         }
 
         .type-btn {
             flex: 1;
             padding: 12px;
-            border: 1.5px solid var(--ios-separator);
-            background: var(--ios-bg);
+            border: none;
+            background: transparent;
             border-radius: 10px;
-            font-size: 17px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
+            color: var(--toss-gray-700);
         }
 
-        .type-btn.active.income {
-            background: var(--ios-blue);
-            color: white;
-            border-color: var(--ios-blue);
+        .type-btn.active {
+            background: white;
+            color: var(--toss-black);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        .type-btn.active.expense {
-            background: var(--ios-red);
-            color: white;
-            border-color: var(--ios-red);
+        .form-section {
+            margin-bottom: 24px;
         }
 
-        .save-btn {
-            width: 100%;
-            padding: 14px;
-            background: var(--ios-blue);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 17px;
+        .form-label {
+            font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .save-btn:active {
-            opacity: 0.7;
+            color: var(--toss-gray-900);
+            margin-bottom: 12px;
+            display: block;
         }
 
         .category-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin-bottom: 16px;
         }
 
         .category-btn {
-            padding: 12px 8px;
-            border: 1.5px solid var(--ios-separator);
-            background: var(--ios-bg);
-            border-radius: 10px;
-            font-size: 14px;
+            aspect-ratio: 1;
+            border: 1px solid var(--toss-gray-300);
+            background: white;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .category-btn .emoji {
+            font-size: 24px;
         }
 
         .category-btn.active {
-            background: var(--ios-blue);
+            background: var(--toss-blue);
             color: white;
-            border-color: var(--ios-blue);
+            border-color: var(--toss-blue);
+        }
+
+        .amount-input-section {
+            margin-bottom: 24px;
+        }
+
+        .amount-display {
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--toss-black);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quick-amount-btn {
+            padding: 14px;
+            border: 1px solid var(--toss-gray-300);
+            background: white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--toss-gray-900);
+        }
+
+        .quick-amount-btn:active {
+            background: var(--toss-gray-100);
+            transform: scale(0.98);
+        }
+
+        .number-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .number-btn {
+            aspect-ratio: 1;
+            border: none;
+            background: var(--toss-gray-100);
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--toss-black);
+        }
+
+        .number-btn:active {
+            background: var(--toss-gray-300);
+            transform: scale(0.95);
+        }
+
+        .number-btn.zero {
+            grid-column: span 2;
+        }
+
+        .memo-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--toss-gray-300);
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            color: var(--toss-black);
+        }
+
+        .memo-input:focus {
+            outline: none;
+            border-color: var(--toss-blue);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--toss-blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
         }
 
         .delete-btn {
             width: 100%;
-            padding: 14px;
-            background: var(--ios-red);
-            color: white;
-            border: none;
-            border-radius: 10px;
+            padding: 16px;
+            background: white;
+            color: var(--toss-red);
+            border: 1px solid var(--toss-red);
+            border-radius: 12px;
             font-size: 17px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             margin-top: 8px;
-            transition: opacity 0.2s;
+            transition: all 0.2s;
         }
 
         .delete-btn:active {
-            opacity: 0.7;
+            background: var(--toss-red);
+            color: white;
         }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <!-- 헤더 -->
-        <div class="header">
-            <div class="header-title">가계부</div>
-            <div class="date-selector">
-                <button class="date-nav" onclick="app.changeDate(-1)">‹</button>
-                <div class="current-date" id="currentDate"></div>
-                <button class="date-nav" onclick="app.changeDate(1)">›</button>
-                <button class="today-btn" onclick="app.goToToday()">오늘</button>
+        <!-- 탭 네비게이션 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="app.switchTab('calendar')">캘린더</button>
+            <button class="tab-btn" onclick="app.switchTab('list')">내역</button>
+        </div>
+
+        <!-- 캘린더 뷰 -->
+        <div class="calendar-view active" id="calendarView">
+            <div class="calendar-header">
+                <div class="calendar-title" id="calendarTitle"></div>
+                <div class="calendar-nav-btns">
+                    <button class="calendar-nav-btn" onclick="app.changeMonth(-1)">‹</button>
+                    <button class="calendar-nav-btn" onclick="app.goToThisMonth()">오늘</button>
+                    <button class="calendar-nav-btn" onclick="app.changeMonth(1)">›</button>
+                </div>
+            </div>
+
+            <div class="month-summary">
+                <div class="summary-item">
+                    <span class="summary-label">이번 달 수입</span>
+                    <span class="summary-value income" id="monthIncome">₩0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">이번 달 지출</span>
+                    <span class="summary-value expense" id="monthExpense">₩0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">잔액</span>
+                    <span class="summary-value total" id="monthBalance">₩0</span>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div class="weekday sun">일</div>
+                    <div class="weekday">월</div>
+                    <div class="weekday">화</div>
+                    <div class="weekday">수</div>
+                    <div class="weekday">목</div>
+                    <div class="weekday">금</div>
+                    <div class="weekday sat">토</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
             </div>
         </div>
 
-        <!-- 통계 -->
-        <div class="stats-section">
-            <div class="stat-row">
-                <div class="stat-label">수입</div>
-                <div class="stat-value income" id="totalIncome">₩0</div>
+        <!-- 내역 뷰 -->
+        <div class="list-view" id="listView">
+            <div class="list-header">
+                <div class="list-title" id="listTitle"></div>
+                <div class="date-quick-nav">
+                    <button class="quick-nav-btn" onclick="app.changeDay(-1)">‹</button>
+                    <button class="quick-nav-btn active" onclick="app.goToToday()">오늘</button>
+                    <button class="quick-nav-btn" onclick="app.changeDay(1)">›</button>
+                </div>
             </div>
-            <div class="stat-row">
-                <div class="stat-label">지출</div>
-                <div class="stat-value expense" id="totalExpense">₩0</div>
-            </div>
-            <div class="stat-row">
-                <div class="stat-label">잔액</div>
-                <div class="stat-value total" id="totalBalance">₩0</div>
-            </div>
-        </div>
 
-        <!-- 내역 -->
-        <div class="transactions-section">
-            <div class="section-header">오늘의 내역</div>
+            <div class="day-summary">
+                <div class="day-summary-header" id="daySummaryHeader"></div>
+                <div class="day-stats">
+                    <div class="day-stat income">
+                        <div class="day-stat-label">수입</div>
+                        <div class="day-stat-value" id="dayIncome">₩0</div>
+                    </div>
+                    <div class="day-stat expense">
+                        <div class="day-stat-label">지출</div>
+                        <div class="day-stat-value" id="dayExpense">₩0</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="transaction-list" id="transactionList"></div>
         </div>
 
-        <!-- 하단 입력 바 -->
-        <div class="input-bar">
-            <div class="input-container">
-                <button class="add-btn" onclick="app.openModal()">+</button>
-            </div>
-        </div>
+        <!-- 플로팅 버튼 -->
+        <button class="floating-btn" onclick="app.openModal()">+</button>
     </div>
 
     <!-- 추가/수정 모달 -->
@@ -523,27 +805,50 @@
         <div class="modal" onclick="event.stopPropagation()">
             <div class="modal-header">
                 <div class="modal-title" id="modalTitle">내역 추가</div>
-                <button class="modal-close" onclick="app.closeModal()">완료</button>
+                <button class="modal-close" onclick="app.closeModal()">×</button>
             </div>
 
             <div class="type-selector">
-                <button class="type-btn income" id="incomeBtn" onclick="app.selectType('income')">수입</button>
-                <button class="type-btn expense active" id="expenseBtn" onclick="app.selectType('expense')">지출</button>
+                <button class="type-btn" id="incomeBtn" onclick="app.selectType('income')">수입</button>
+                <button class="type-btn active" id="expenseBtn" onclick="app.selectType('expense')">지출</button>
             </div>
 
-            <div class="form-group">
+            <div class="form-section">
                 <label class="form-label">카테고리</label>
                 <div class="category-grid" id="categoryGrid"></div>
             </div>
 
-            <div class="form-group">
+            <div class="amount-input-section">
                 <label class="form-label">금액</label>
-                <input type="number" class="form-input" id="amountInput" placeholder="금액을 입력하세요">
+                <div class="amount-display" id="amountDisplay">₩0</div>
+                
+                <div class="quick-amounts">
+                    <button class="quick-amount-btn" onclick="app.addQuickAmount(1000)">+1천</button>
+                    <button class="quick-amount-btn" onclick="app.addQuickAmount(5000)">+5천</button>
+                    <button class="quick-amount-btn" onclick="app.addQuickAmount(10000)">+1만</button>
+                    <button class="quick-amount-btn" onclick="app.addQuickAmount(50000)">+5만</button>
+                    <button class="quick-amount-btn" onclick="app.addQuickAmount(100000)">+10만</button>
+                    <button class="quick-amount-btn" onclick="app.resetAmount()">초기화</button>
+                </div>
+
+                <div class="number-pad">
+                    <button class="number-btn" onclick="app.inputNumber('1')">1</button>
+                    <button class="number-btn" onclick="app.inputNumber('2')">2</button>
+                    <button class="number-btn" onclick="app.inputNumber('3')">3</button>
+                    <button class="number-btn" onclick="app.inputNumber('4')">4</button>
+                    <button class="number-btn" onclick="app.inputNumber('5')">5</button>
+                    <button class="number-btn" onclick="app.inputNumber('6')">6</button>
+                    <button class="number-btn" onclick="app.inputNumber('7')">7</button>
+                    <button class="number-btn" onclick="app.inputNumber('8')">8</button>
+                    <button class="number-btn" onclick="app.inputNumber('9')">9</button>
+                    <button class="number-btn zero" onclick="app.inputNumber('0')">0</button>
+                    <button class="number-btn" onclick="app.deleteNumber()">⌫</button>
+                </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-section">
                 <label class="form-label">메모 (선택)</label>
-                <input type="text" class="form-input" id="memoInput" placeholder="메모를 입력하세요">
+                <input type="text" class="memo-input" id="memoInput" placeholder="메모를 입력하세요">
             </div>
 
             <button class="save-btn" onclick="app.saveTransaction()">저장</button>
@@ -553,22 +858,39 @@
 
     <script>
         const app = {
+            currentView: 'calendar',
             currentDate: new Date(),
+            viewDate: new Date(),
             currentType: 'expense',
             currentCategory: '',
+            currentAmount: 0,
             editingId: null,
             transactions: [],
 
             categories: {
-                income: ['💰 급여', '💵 용돈', '🎁 상여', '📈 투자', '💸 기타'],
-                expense: ['🍔 식비', '☕ 카페', '🚇 교통', '🏠 주거', '👕 쇼핑', '💊 의료', '🎮 여가', '📱 통신', '💳 기타']
+                income: [
+                    { emoji: '💰', name: '급여' },
+                    { emoji: '💵', name: '용돈' },
+                    { emoji: '🎁', name: '상여' },
+                    { emoji: '📈', name: '투자' },
+                    { emoji: '💸', name: '기타' }
+                ],
+                expense: [
+                    { emoji: '🍔', name: '식비' },
+                    { emoji: '☕', name: '카페' },
+                    { emoji: '🚇', name: '교통' },
+                    { emoji: '🏠', name: '주거' },
+                    { emoji: '👕', name: '쇼핑' },
+                    { emoji: '💊', name: '의료' },
+                    { emoji: '🎮', name: '여가' },
+                    { emoji: '📱', name: '통신' }
+                ]
             },
 
             init() {
                 this.loadData();
-                this.updateDate();
-                this.renderTransactions();
-                this.updateStats();
+                this.updateCalendarView();
+                this.updateListView();
                 this.renderCategories();
             },
 
@@ -583,88 +905,211 @@
                 localStorage.setItem('expenseTrackerData', JSON.stringify(this.transactions));
             },
 
-            updateDate() {
-                const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' };
-                document.getElementById('currentDate').textContent = 
-                    this.currentDate.toLocaleDateString('ko-KR', options);
-            },
+            switchTab(tab) {
+                this.currentView = tab;
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                event.target.classList.add('active');
+                
+                document.getElementById('calendarView').classList.toggle('active', tab === 'calendar');
+                document.getElementById('listView').classList.toggle('active', tab === 'list');
 
-            changeDate(delta) {
-                this.currentDate.setDate(this.currentDate.getDate() + delta);
-                this.updateDate();
-                this.renderTransactions();
-                this.updateStats();
-            },
-
-            goToToday() {
-                this.currentDate = new Date();
-                this.updateDate();
-                this.renderTransactions();
-                this.updateStats();
+                if (tab === 'calendar') {
+                    this.updateCalendarView();
+                } else {
+                    this.updateListView();
+                }
             },
 
             getDateString(date) {
                 return date.toISOString().split('T')[0];
             },
 
-            getTodayTransactions() {
-                const today = this.getDateString(this.currentDate);
-                return this.transactions.filter(t => t.date === today);
+            getMonthTransactions(year, month) {
+                return this.transactions.filter(t => {
+                    const tDate = new Date(t.date);
+                    return tDate.getFullYear() === year && tDate.getMonth() === month;
+                });
+            },
+
+            getDayTransactions(date) {
+                const dateStr = this.getDateString(date);
+                return this.transactions.filter(t => t.date === dateStr);
+            },
+
+            calculateDayTotal(date) {
+                const dayTx = this.getDayTransactions(date);
+                const income = dayTx.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+                const expense = dayTx.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+                return income - expense;
+            },
+
+            // 캘린더 관련
+            updateCalendarView() {
+                const year = this.viewDate.getFullYear();
+                const month = this.viewDate.getMonth();
+
+                document.getElementById('calendarTitle').textContent = 
+                    `${year}년 ${month + 1}월`;
+
+                this.renderCalendar();
+                this.updateMonthSummary();
+            },
+
+            renderCalendar() {
+                const year = this.viewDate.getFullYear();
+                const month = this.viewDate.getMonth();
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const prevLastDay = new Date(year, month, 0);
+                const startDay = firstDay.getDay();
+                const daysInMonth = lastDay.getDate();
+                const prevDaysInMonth = prevLastDay.getDate();
+
+                let html = '';
+
+                // 이전 달
+                for (let i = startDay - 1; i >= 0; i--) {
+                    const day = prevDaysInMonth - i;
+                    html += `<div class="calendar-day other-month">
+                        <div class="day-number">${day}</div>
+                    </div>`;
+                }
+
+                // 현재 달
+                const today = new Date();
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const date = new Date(year, month, day);
+                    const isToday = date.toDateString() === today.toDateString();
+                    const total = this.calculateDayTotal(date);
+                    
+                    let amountHtml = '';
+                    if (total !== 0) {
+                        const amountClass = total > 0 ? 'positive' : 'negative';
+                        const sign = total > 0 ? '+' : '';
+                        amountHtml = `<div class="day-amount ${amountClass}">${sign}${Math.abs(total).toLocaleString()}</div>`;
+                    }
+
+                    html += `<div class="calendar-day ${isToday ? 'today' : ''}" onclick="app.selectCalendarDay(${year}, ${month}, ${day})">
+                        <div class="day-number">${day}</div>
+                        ${amountHtml}
+                    </div>`;
+                }
+
+                // 다음 달
+                const totalCells = Math.ceil((startDay + daysInMonth) / 7) * 7;
+                const nextDays = totalCells - (startDay + daysInMonth);
+                for (let day = 1; day <= nextDays; day++) {
+                    html += `<div class="calendar-day other-month">
+                        <div class="day-number">${day}</div>
+                    </div>`;
+                }
+
+                document.getElementById('calendarDays').innerHTML = html;
+            },
+
+            updateMonthSummary() {
+                const year = this.viewDate.getFullYear();
+                const month = this.viewDate.getMonth();
+                const monthTx = this.getMonthTransactions(year, month);
+
+                const income = monthTx.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+                const expense = monthTx.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+
+                document.getElementById('monthIncome').textContent = `₩${income.toLocaleString()}`;
+                document.getElementById('monthExpense').textContent = `₩${expense.toLocaleString()}`;
+                document.getElementById('monthBalance').textContent = `₩${(income - expense).toLocaleString()}`;
+            },
+
+            selectCalendarDay(year, month, day) {
+                this.currentDate = new Date(year, month, day);
+                this.switchTab('list');
+                document.querySelectorAll('.tab-btn')[1].click();
+            },
+
+            changeMonth(delta) {
+                this.viewDate.setMonth(this.viewDate.getMonth() + delta);
+                this.updateCalendarView();
+            },
+
+            goToThisMonth() {
+                this.viewDate = new Date();
+                this.updateCalendarView();
+            },
+
+            // 내역 뷰 관련
+            updateListView() {
+                const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' };
+                document.getElementById('listTitle').textContent = '내역';
+                document.getElementById('daySummaryHeader').textContent = 
+                    this.currentDate.toLocaleDateString('ko-KR', options);
+
+                this.renderTransactions();
+                this.updateDayStats();
             },
 
             renderTransactions() {
                 const list = document.getElementById('transactionList');
-                const todayTransactions = this.getTodayTransactions();
+                const dayTx = this.getDayTransactions(this.currentDate);
 
-                if (todayTransactions.length === 0) {
+                if (dayTx.length === 0) {
                     list.innerHTML = `
                         <div class="empty-state">
-                            <div class="empty-state-icon">📝</div>
-                            <div class="empty-state-text">내역이 없습니다</div>
+                            <div class="empty-icon">📝</div>
+                            <div class="empty-text">내역이 없습니다</div>
                         </div>
                     `;
                     return;
                 }
 
-                list.innerHTML = todayTransactions.map(t => `
-                    <div class="transaction-item" onclick="app.editTransaction('${t.id}')">
-                        <div class="transaction-icon ${t.type}">
-                            ${t.type === 'income' ? '💰' : '💸'}
+                list.innerHTML = dayTx.map(t => {
+                    const category = this.categories[t.type].find(c => c.name === t.category);
+                    return `
+                        <div class="transaction-item" onclick="app.editTransaction('${t.id}')">
+                            <div class="transaction-category">${category ? category.emoji : '💰'}</div>
+                            <div class="transaction-info">
+                                <div class="transaction-name">${t.category}</div>
+                                ${t.memo ? `<div class="transaction-memo">${t.memo}</div>` : ''}
+                            </div>
+                            <div class="transaction-amount ${t.type}">
+                                ${t.type === 'income' ? '+' : '-'}₩${t.amount.toLocaleString()}
+                            </div>
                         </div>
-                        <div class="transaction-info">
-                            <div class="transaction-category">${t.category}</div>
-                            ${t.memo ? `<div class="transaction-memo">${t.memo}</div>` : ''}
-                        </div>
-                        <div class="transaction-amount ${t.type}">
-                            ${t.type === 'income' ? '+' : '-'}₩${t.amount.toLocaleString()}
-                        </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             },
 
-            updateStats() {
-                const todayTransactions = this.getTodayTransactions();
-                const income = todayTransactions
-                    .filter(t => t.type === 'income')
-                    .reduce((sum, t) => sum + t.amount, 0);
-                const expense = todayTransactions
-                    .filter(t => t.type === 'expense')
-                    .reduce((sum, t) => sum + t.amount, 0);
+            updateDayStats() {
+                const dayTx = this.getDayTransactions(this.currentDate);
+                const income = dayTx.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+                const expense = dayTx.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
 
-                document.getElementById('totalIncome').textContent = `₩${income.toLocaleString()}`;
-                document.getElementById('totalExpense').textContent = `₩${expense.toLocaleString()}`;
-                document.getElementById('totalBalance').textContent = `₩${(income - expense).toLocaleString()}`;
+                document.getElementById('dayIncome').textContent = `₩${income.toLocaleString()}`;
+                document.getElementById('dayExpense').textContent = `₩${expense.toLocaleString()}`;
             },
 
+            changeDay(delta) {
+                this.currentDate.setDate(this.currentDate.getDate() + delta);
+                this.updateListView();
+            },
+
+            goToToday() {
+                this.currentDate = new Date();
+                this.updateListView();
+            },
+
+            // 모달 관련
             openModal() {
                 this.editingId = null;
                 this.currentType = 'expense';
                 this.currentCategory = '';
+                this.currentAmount = 0;
+                
                 document.getElementById('modalTitle').textContent = '내역 추가';
-                document.getElementById('amountInput').value = '';
                 document.getElementById('memoInput').value = '';
                 document.getElementById('deleteBtn').style.display = 'none';
+                
                 this.selectType('expense');
+                this.updateAmountDisplay();
                 document.getElementById('modalOverlay').classList.add('active');
             },
 
@@ -691,20 +1136,47 @@
                 const categories = this.categories[this.currentType];
                 
                 grid.innerHTML = categories.map(cat => `
-                    <button class="category-btn ${this.currentCategory === cat ? 'active' : ''}" 
-                            onclick="app.selectCategory('${cat}')">
-                        ${cat}
+                    <button class="category-btn ${this.currentCategory === cat.name ? 'active' : ''}" 
+                            onclick="app.selectCategory('${cat.name}')">
+                        <span class="emoji">${cat.emoji}</span>
+                        <span>${cat.name}</span>
                     </button>
                 `).join('');
             },
 
-            selectCategory(category) {
-                this.currentCategory = category;
+            selectCategory(name) {
+                this.currentCategory = name;
                 this.renderCategories();
             },
 
+            // 금액 입력
+            inputNumber(num) {
+                this.currentAmount = this.currentAmount * 10 + parseInt(num);
+                this.updateAmountDisplay();
+            },
+
+            deleteNumber() {
+                this.currentAmount = Math.floor(this.currentAmount / 10);
+                this.updateAmountDisplay();
+            },
+
+            addQuickAmount(amount) {
+                this.currentAmount += amount;
+                this.updateAmountDisplay();
+            },
+
+            resetAmount() {
+                this.currentAmount = 0;
+                this.updateAmountDisplay();
+            },
+
+            updateAmountDisplay() {
+                document.getElementById('amountDisplay').textContent = 
+                    `₩${this.currentAmount.toLocaleString()}`;
+            },
+
+            // 저장/수정/삭제
             saveTransaction() {
-                const amount = parseFloat(document.getElementById('amountInput').value);
                 const memo = document.getElementById('memoInput').value.trim();
 
                 if (!this.currentCategory) {
@@ -712,7 +1184,7 @@
                     return;
                 }
 
-                if (!amount || amount <= 0) {
+                if (this.currentAmount <= 0) {
                     alert('금액을 입력해주세요');
                     return;
                 }
@@ -722,7 +1194,7 @@
                     date: this.getDateString(this.currentDate),
                     type: this.currentType,
                     category: this.currentCategory,
-                    amount: amount,
+                    amount: this.currentAmount,
                     memo: memo,
                     timestamp: Date.now()
                 };
@@ -735,8 +1207,8 @@
                 }
 
                 this.saveData();
-                this.renderTransactions();
-                this.updateStats();
+                this.updateCalendarView();
+                this.updateListView();
                 this.closeModal();
             },
 
@@ -747,13 +1219,14 @@
                 this.editingId = id;
                 this.currentType = transaction.type;
                 this.currentCategory = transaction.category;
+                this.currentAmount = transaction.amount;
 
                 document.getElementById('modalTitle').textContent = '내역 수정';
-                document.getElementById('amountInput').value = transaction.amount;
                 document.getElementById('memoInput').value = transaction.memo;
                 document.getElementById('deleteBtn').style.display = 'block';
 
                 this.selectType(transaction.type);
+                this.updateAmountDisplay();
                 document.getElementById('modalOverlay').classList.add('active');
             },
 
@@ -762,13 +1235,12 @@
 
                 this.transactions = this.transactions.filter(t => t.id !== this.editingId);
                 this.saveData();
-                this.renderTransactions();
-                this.updateStats();
+                this.updateCalendarView();
+                this.updateListView();
                 this.closeModal();
             }
         };
 
-        // 앱 시작
         document.addEventListener('DOMContentLoaded', () => app.init());
     </script>
 </body>
